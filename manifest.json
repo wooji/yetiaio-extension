@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "YetiAIO",
+  "version": "0.1.0",
+  "description": "Amazon product sourcing intelligence",
+  "permissions": [
+    "storage",
+    "proxy",
+    "webRequest",
+    "webRequestAuthProvider",
+    "cookies"
+  ],
+  "host_permissions": [
+    "*://*.amazon.com/*",
+    "https://sellingpartnerapi-na.amazon.com/*",
+    "https://api.amazon.com/*",
+    "*://*.walmart.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.amazon.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://*.walmart.com/ip/*"
+      ],
+      "js": ["interceptor.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.walmart.com/ip/*"
+      ],
+      "js": ["walmart.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "settings/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["panel/index.html", "panel/*.html", "assets/*", "icons/*", "interceptor.js"],
+      "matches": ["*://*.amazon.com/*", "*://*.walmart.com/*"]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
